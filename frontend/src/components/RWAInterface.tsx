@@ -6,7 +6,7 @@ import toast from 'react-hot-toast'
 import { Wallet, FileText, ExternalLink } from 'lucide-react'
 
 // Importaciones de ABIs reales
-import { DocumentRegistryABI, RWASovereignRollupABI } from '../abis'
+import { DocumentRegistryABI, RWASovereingRollupABI } from '../abis'
 //import DocumentRegistryABI from '../abis/DocumentRegistry.json';
 //import RWASovereignRollupABI from '../abis/RWASovereignRollup.json';
 
@@ -26,8 +26,11 @@ const RWA_VAULT_ABI = [
 
 // Direcciones de contrato - ACTUALIZA con tus direcciones reales
 const CONTRACT_ADDRESSES = {
-  registry: import.meta.env.VITE_REGISTRY_ADDRESS || '0x5FbDB2315678afecb367f032d93F642f64180aa3',
-  vault: import.meta.env.VITE_VAULT_ADDRESS || '0xe7f1725E7734CE288F8367e1Bb143E90bb3F5382'
+  registry: import.meta.env.VITE_REGISTRY_ADDRESS || '0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e',
+  vault: import.meta.env.VITE_VAULT_ADDRESS || '0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0',
+  sovereignRollup: import.meta.env.VITE_RWA_SOVEREIGN_ROLLUP_ADDRESS || '0x0DCd1Bf9A1b36cE34237eEaFef220932846BCD82',
+  assetToken: import.meta.env.VITE_ASSET_TOKEN_ADDRESS || '0x610178dA211FEF7D417bC0e6FeD39F05609AD788',
+  mockERC20: import.meta.env.VITE_MOCK_ERC20_ADDRESS || '0x8A791620dd6260079BF849Dc5567aDC3F2FdC318'
 }
 
 const RWAInterface: React.FC = () => {
@@ -50,7 +53,7 @@ const RWAInterface: React.FC = () => {
   // Lectura del hash del documento
   const { data: documentHash, refetch: refetchDocument } = useReadContract({
     address: CONTRACT_ADDRESSES.registry,
-    abi: RWASovereignRollupABI.abi, // Usa el ABI importado
+    abi: RWASovereingRollupABI.abi, // Usa el ABI importado
     functionName: 'getDocumentHash',
     args: [1n], // RWA_ID = 1
   }) as { data: bigint | undefined; refetch: () => void }
@@ -77,7 +80,7 @@ const RWAInterface: React.FC = () => {
       const amountWei = parseEther(depositAmount)
       const tx = await writeContractAsync({
         address: CONTRACT_ADDRESSES.vault,
-        abi: RWASovereignRollupABI.abi,
+        abi: RWASovereingRollupABI.abi,
         functionName: 'deposit',
         args: [amountWei, address!],
       })

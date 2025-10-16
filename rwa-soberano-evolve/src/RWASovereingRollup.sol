@@ -10,7 +10,7 @@ import {DocumentRegistry} from "./DocumentRegistry.sol";
  * @notice Contrato principal que integra tokenización RWA con registro de documentos y simulacion de Rollup Soberano
  * @dev Simula las funciones críticas de un Rollup Soberano en Evolve + Celestia
  */
-contract RWASovereignRollup is Ownable {
+contract RWASovereingRollup is Ownable {
     // --- Contratos Integrados ---
     DocumentRegistry public documentRegistry;
 

@@ -3,11 +3,11 @@ pragma solidity ^0.8.24;
 
 import {Test, console} from "forge-std/Test.sol";
 import {AssetToken} from "../src/AssetToken.sol";
-import {RWAVault} from "../src/RWAValut.sol";
+import {RWAValut} from "../src/RWAValut.sol";
 
 contract AssetTokenTest is Test {
     AssetToken public rwaToken;
-    RWAVault public rwaVault;
+    RWAValut public rwaValut;
     address public owner = address(0xbeef);
     address public user1 = address(0xcafe);
     address public user2 = address(0xdead);
@@ -25,7 +25,7 @@ contract AssetTokenTest is Test {
 
         // 2. Desplegar el RWAVault con el token subyacente y el AssetToken
         vm.prank(owner);
-        rwaVault = new RWAVault(assetTokenAddr, address(rwaToken));
+        rwaValut = new RWAValut(assetTokenAddr, address(rwaToken));
     }
 
     // --- Pruebas de Propiedad y Despliegue ---
@@ -37,7 +37,7 @@ contract AssetTokenTest is Test {
             "El RWA (NFT ID 1) no pertenece al owner"
         );
         assertEq(
-            rwaVault.underlyingAsset(),
+            rwaValut.underlyingAsset(),
             assetTokenAddr,
             "La direccion del asset no es correcta"
         );
@@ -48,16 +48,16 @@ contract AssetTokenTest is Test {
         uint256 depositAmount = 1000e18;
 
         vm.prank(user1);
-        uint256 shares = rwaVault.deposit(depositAmount, user1);
+        uint256 shares = rwaValut.deposit(depositAmount, user1);
 
         assertEq(shares, depositAmount, "La cantidad de shares no es 1:1");
         assertEq(
-            rwaVault.getTotalAssets(),
+            rwaValut.getTotalAssets(),
             depositAmount,
             "El total de assets no se actualizo"
         );
         assertEq(
-            rwaVault.balanceOf(user1),
+            rwaValut.balanceOf(user1),
             depositAmount,
             "El balance de shares no es correcto"
         );
@@ -68,13 +68,13 @@ contract AssetTokenTest is Test {
         uint256 yieldAmount = 50e18;
 
         vm.prank(user1);
-        rwaVault.deposit(initialDeposit, user1);
+        rwaValut.deposit(initialDeposit, user1);
 
         vm.prank(owner);
-        rwaVault.registerYield(yieldAmount);
+        rwaValut.registerYield(yieldAmount);
 
         assertEq(
-            rwaVault.getTotalAssets(),
+            rwaValut.getTotalAssets(),
             initialDeposit + yieldAmount,
             "El rendimiento no se registro"
         );
@@ -85,7 +85,7 @@ contract AssetTokenTest is Test {
 
         vm.prank(user1);
         vm.expectRevert("RWAVault: caller is not RWA token owner");
-        rwaVault.withdraw(withdrawAmount, user1, user1);
+        rwaValut.withdraw(withdrawAmount, user1, user1);
     }
 
     function testWithdrawByOwner() public {
@@ -94,15 +94,15 @@ contract AssetTokenTest is Test {
 
         // User1 hace depósito
         vm.prank(user1);
-        rwaVault.deposit(depositAmount, user1);
+        rwaValut.deposit(depositAmount, user1);
 
         // Owner (que también es dueño del NFT) puede retirar
         vm.prank(owner);
-        uint256 shares = rwaVault.withdraw(withdrawAmount, owner, owner);
+        uint256 shares = rwaValut.withdraw(withdrawAmount, owner, owner);
 
         assertEq(shares, withdrawAmount, "Shares retirados no coinciden");
         assertEq(
-            rwaVault.getTotalAssets(),
+            rwaValut.getTotalAssets(),
             depositAmount - withdrawAmount,
             "Total assets no se actualizo correctamente"
         );
@@ -112,7 +112,7 @@ contract AssetTokenTest is Test {
         uint256 depositAmount = 1000e18;
 
         vm.startPrank(user1);
-        rwaVault.deposit(depositAmount, user1);
+        rwaValut.deposit(depositAmount, user1);
         vm.stopPrank();
 
         // Test pasa si no hay revert
@@ -125,24 +125,24 @@ contract AssetTokenTest is Test {
 
         // User1 hace depósito
         vm.prank(user1);
-        rwaVault.deposit(user1Depodit, user1);
+        rwaValut.deposit(user1Depodit, user1);
 
         // User2 hace depósito
         vm.prank(user2);
-        rwaVault.deposit(user2Deposit, user2);
+        rwaValut.deposit(user2Deposit, user2);
 
         assertEq(
-            rwaVault.balanceOf(user1),
+            rwaValut.balanceOf(user1),
             user1Depodit,
             "Balance de User1 incorrecto"
         );
         assertEq(
-            rwaVault.balanceOf(user2),
+            rwaValut.balanceOf(user2),
             user2Deposit,
             "Balance de User2 incorrecto"
         );
         assertEq(
-            rwaVault.getTotalAssets(),
+            rwaValut.getTotalAssets(),
             user1Depodit + user2Deposit,
             "Total assets incorrecto"
         );

@@ -65,14 +65,14 @@ async function main() {
         deployments.RWAValut = await vault.getAddress();
         console.log('✅ RWAValut:', deployments.RWAValut);
 
-        // 5. Desplegar RWASovereignRollup
-        console.log('📦 5/5 Desplegando RWASovereignRollup...');
+        // 5. Desplegar RWASovereingRollup
+        console.log('📦 5/5 Desplegando RWASovereingRollup...');
         const rollupABI = loadABI('RWASovereingRollup');
         const rollupFactory = new ethers.ContractFactory(rollupABI.abi, rollupABI.bytecode.object, wallet);
         const rollup = await rollupFactory.deploy({ nonce: nonce++ });
         await rollup.waitForDeployment();
-        deployments.RWASovereignRollup = await rollup.getAddress();
-        console.log('✅ RWASovereignRollup:', deployments.RWASovereignRollup);
+        deployments.RWASovereingRollup = await rollup.getAddress();
+        console.log('✅ RWASovereingRollup:', deployments.RWASovereingRollup);
 
         // Guardar configuración
         const config = {
@@ -88,7 +88,7 @@ async function main() {
         const frontendEnv = `
 VITE_REGISTRY_ADDRESS=${deployments.DocumentRegistry}
 VITE_VAULT_ADDRESS=${deployments.RWAValut}
-VITE_ROLLUP_ADDRESS=${deployments.RWASovereignRollup}
+VITE_ROLLUP_ADDRESS=${deployments.RWASovereingRollup}
 VITE_ASSET_TOKEN_ADDRESS=${deployments.AssetToken}
 VITE_MOCK_ERC20_ADDRESS=${deployments.MockERC20}
 VITE_EVOLVE_RPC_URL=${rpcUrl}

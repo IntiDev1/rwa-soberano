@@ -1,0 +1,17 @@
+syntax = "proto3";
+package rwacelestia.registry.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "rwacelestia/registry/v1/params.proto";
+
+option go_package = "github.com/IntiDev1/rwa-celestia/x/registry/types";
+
+// GenesisState defines the registry module's genesis state.
+message GenesisState {
+  // params defines all the parameters of the module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}

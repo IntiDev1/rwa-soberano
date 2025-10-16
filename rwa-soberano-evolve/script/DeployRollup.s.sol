@@ -3,7 +3,7 @@ pragma solidity ^0.8.24;
 
 import {Script} from "forge-std/Script.sol";
 import {console} from "forge-std/console.sol";
-import {RWASovereignRollup} from "../src/RWASovereingRollup.sol";
+import {RWASovereingRollup} from "../src/RWASovereingRollup.sol";
 
 contract DeployRollupScript is Script {
     function run() external {
@@ -11,11 +11,11 @@ contract DeployRollupScript is Script {
 
         vm.startBroadcast(deployerPrivateKey);
 
-        RWASovereignRollup rollup = new RWASovereignRollup();
+        RWASovereingRollup rollup = new RWASovereingRollup();
 
         vm.stopBroadcast();
 
-        console.log("RWASovereignRollup deployed at:", address(rollup));
+        console.log("RWASovereingRollup deployed at:", address(rollup));
         console.log(
             "DocumentRegistry deployed at:",
             address(rollup.documentRegistry())

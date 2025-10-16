@@ -1,0 +1,15 @@
+syntax = "proto3";
+package rwacelestia.vault.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "github.com/IntiDev1/rwa-celestia/x/vault/types";
+
+// Params defines the parameters for the module.
+message Params {
+  option (amino.name) = "rwacelestia/x/vault/Params";
+  option (gogoproto.equal) = true;
+
+  string owner = 1;
+}

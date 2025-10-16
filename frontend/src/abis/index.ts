@@ -1,14 +1,14 @@
 // Exportar todos los ABIs
 import DocumentRegistryABI from './DocumentRegistry.json';
-import RWASovereignRollupABI from './RWASovereignRollup.json';
-import RWAVaultABI from './RWAVault.json';
+import RWASovereingRollupABI from './RWASovereingRollup.json';
+import RWAValutABI from './RWAValut.json';
 import AssetTokenABI from './AssetToken.json';
 import MockERC20ABI from './MockERC20.json';
 
 export {
   DocumentRegistryABI,
-  RWASovereignRollupABI,
-  RWAVaultABI,
+  RWASovereingRollupABI,
+  RWAValutABI,
   AssetTokenABI,
   MockERC20ABI
 };

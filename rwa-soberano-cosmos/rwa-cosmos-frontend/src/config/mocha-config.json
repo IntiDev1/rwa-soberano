@@ -1,0 +1,12 @@
+{
+    "chain_id": "mocha",
+    "rpc_endpoint": "https://rpc-mocha.pops.one",
+    "rest_endpoint": "https://api-mocha.pops.one",
+    "gas_prices": "0.1utia",
+    "gas_adjustment": "1.5",
+    "contracts": {
+        "asset_token": "celestia1...",
+        "document_registry": "celestia1...",
+        "vault": "celestia1..."
+    }
+}

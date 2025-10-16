@@ -3,13 +3,13 @@ pragma solidity ^0.8.24;
 
 import {Test, console} from "forge-std/Test.sol";
 import {DocumentRegistry} from "../src/DocumentRegistry.sol";
-import {RWASovereignRollup} from "../src/RWASovereingRollup.sol";
+import {RWASovereingRollup} from "../src/RWASovereingRollup.sol";
 
 //import {AssetRegistry} from "../src/AssetRegistry.sol";
 
 contract RegistryTest is Test {
     DocumentRegistry public registry;
-    RWASovereignRollup public rollup;
+    RWASovereingRollup public rollup;
 
     address public deployer = address(0xdead);
     address public aggregator = address(0xbeef);
@@ -27,7 +27,7 @@ contract RegistryTest is Test {
 
         // Desplegar el registro
         vm.prank(deployer);
-        rollup = new RWASovereignRollup();
+        rollup = new RWASovereingRollup();
 
         registry = rollup.documentRegistry();
     }
@@ -117,7 +117,7 @@ contract RegistryTest is Test {
 
         // Verificar que los eventos fueron emitidos
         vm.expectEmit(true, true, true, true);
-        emit RWASovereignRollup.TokenizationRequested(
+        emit RWASovereingRollup.TokenizationRequested(
             user,
             1000e18,
             TEST_HASH_1,

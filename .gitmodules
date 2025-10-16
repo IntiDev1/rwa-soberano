@@ -1,0 +1,3 @@
+[submodule "rwa-soberano-evolve/lib/openzeppelin-contracts"]
+	path = rwa-soberano-evolve/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts

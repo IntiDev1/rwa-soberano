@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {ERC20} from "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol";
-import {Ownable} from "lib/openzeppelin-contracts/contracts/access/Ownable.sol";
+//import {ERC20} from "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol";
+import {ERC20} from "openzeppelin-contracts/contracts/token/ERC20/ERC20.sol";
+//import {Ownable} from "lib/openzeppelin-contracts/contracts/access/Ownable.sol";
+import {Ownable} from "openzeppelin-contracts/contracts/access/Ownable.sol";
 import {AssetToken} from "./AssetToken.sol";
 
 /**
@@ -10,7 +12,7 @@ import {AssetToken} from "./AssetToken.sol";
  * @notice Vault simplificado para gestionar rendimientos del RWA
  * @dev Implementa lógica similar a ERC-4626 pero simplificada para el MVP
  */
-contract RWAVault is ERC20, Ownable {
+contract RWAValut is ERC20, Ownable {
     // --- Estado ---
     AssetToken public immutable assetToken;
     address public immutable underlyingAsset;
@@ -36,13 +38,13 @@ contract RWAVault is ERC20, Ownable {
     modifier onlyRWATokenOwner() {
         require(
             assetToken.isRWATokenOwner(msg.sender),
-            "RWAVault: caller is not RWA token owner"
+            "RWAValut: caller is not RWA token owner"
         );
         _;
     }
 
     modifier validAmount(uint256 amount) {
-        require(amount > 0, "RWAVault: amount must be greater than zero");
+        require(amount > 0, "RWAValut: amount must be greater than zero");
         _;
     }
 
@@ -50,14 +52,14 @@ contract RWAVault is ERC20, Ownable {
     constructor(
         address underlyingAsset_,
         address assetToken_
-    ) ERC20("RWA Vault Shares", "rwaSHR") Ownable(msg.sender) {
+    ) ERC20("RWA Valut Shares", "rwaSHR") Ownable(msg.sender) {
         require(
             underlyingAsset_ != address(0),
-            "RWAVault: asset cannot be zero address"
+            "RWAValut: asset cannot be zero address"
         );
         require(
             assetToken_ != address(0),
-            "RWAVault: assetToken cannot be zero address"
+            "RWAValut: assetToken cannot be zero address"
         );
 
         underlyingAsset = underlyingAsset_;
@@ -153,10 +155,10 @@ contract RWAVault is ERC20, Ownable {
         address receiver,
         address owner
     ) external validAmount(assets) onlyRWATokenOwner returns (uint256 shares) {
-        require(assets <= _totalAssets, "RWAVault: insufficient vault assets");
+        require(assets <= _totalAssets, "RWAValut: insufficient vault assets");
 
         shares = assets; //1:1 ratio
-        require(shares <= balanceOf(owner), "RWAVault: insufficient shares");
+        require(shares <= balanceOf(owner), "RWAValut: insufficient shares");
 
         _totalAssets -= assets;
         _burn(owner, shares);
